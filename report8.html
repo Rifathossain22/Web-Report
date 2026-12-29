@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Card Layout</title>
+<style>
+body{font-family:Arial;background:#eceff1}
+h2{text-align:center}
+.container{display:flex;gap:20px;padding:25px}
+.card{flex:1;background:white;border-radius:12px;
+padding:25px;text-align:center;box-shadow:0 3px 10px #bbb}
+button{background:#6a1b9a;color:white;border:none;font-size:15px;
+padding:9px 24px;border-radius:20px;height:42px;line-height:1.4}
+@media(max-width:700px){.container{flex-direction:column}}
+</style></head>
+<body>
+<h2>Our Courses</h2>
+<div class="container">
+<div class="card"><h3>HTML</h3><p>Learn web page structure.</p><button>Read More</button></div>
+<div class="card"><h3>CSS</h3><p>Learn web page design.</p><button>Read More</button></div>
+<div class="card"><h3>JavaScript</h3><p>Learn web interactivity.</p><button>Read More</button></div>
+</div>
+</body>
+</html>

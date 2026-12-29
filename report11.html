@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>To-Do List</title>
+<style>
+body{font-family:Arial;background:#fff8e1}
+.box{background:white;width:380px;margin:60px auto;
+padding:25px;border-radius:12px}
+input{width:68%;padding:11px;box-sizing:border-box;font-size:15px}
+button{width:28%;padding:11px 0;background:#ef6c00;color:white;border:none;font-size:15px;height:46px;line-height:1.4}
+li{margin:10px 0;font-size:18px}
+</style></head>
+<body>
+<div class="box">
+<h2>My To-Do List</h2>
+<input id="task" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+<ul id="list"><li>Complete lab report</li>
+<li>Study HTML and CSS</li><li>Practice JavaScript</li></ul>
+</div>
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+function addTask(){
+  let value = document.getElementById("task").value;
+  if(value == "") return;
+  tasks.push(value);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  let li = document.createElement("li");
+  li.innerText = value;
+  document.getElementById("list").appendChild(li);
+}
+</script>
+</body>
+</html>
